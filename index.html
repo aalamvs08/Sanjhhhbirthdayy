@@ -1,0 +1,787 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sanjhuu ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Quicksand:wght@400;500;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink:#c16e91;
+  --dark:#78445c;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  font-family:'Quicksand',sans-serif;
+  color:var(--dark);
+  background:#fff0f5;
+  overflow:hidden;
+}
+
+.page {
+  position:fixed;
+  inset:0;
+  min-height:100svh;
+  padding:60px 22px 85px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  overflow-y:auto;
+  opacity:0;
+  visibility:hidden;
+  transform:translateX(35px);
+  transition:opacity .65s ease,transform .65s ease,visibility .65s;
+  background:
+    radial-gradient(circle at 10% 15%,#fff 0,transparent 35%),
+    linear-gradient(145deg,#ffe4ed,#fff9f3,#f9e3f0);
+}
+
+.page.active {
+  opacity:1;
+  visibility:visible;
+  transform:translateX(0);
+  z-index:2;
+}
+
+.page::before {
+  content:"✧";
+  position:absolute;
+  top:20px;
+  left:25px;
+  font-size:30px;
+  color:#d99ab2;
+  pointer-events:none;
+}
+
+.page::after {
+  content:"♡";
+  position:absolute;
+  right:25px;
+  bottom:25px;
+  font-size:30px;
+  color:#d99ab2;
+  pointer-events:none;
+}
+
+.small {
+  letter-spacing:4px;
+  text-transform:uppercase;
+  font-size:11px;
+  color:#ad7590;
+}
+
+h1,h2 {
+  font-family:'DM Serif Display',serif;
+  font-weight:normal;
+  color:#a45277;
+}
+
+h1 {
+  font-size:clamp(45px,11vw,82px);
+  line-height:1.1;
+  margin:20px 0;
+}
+
+h2 {
+  font-size:clamp(32px,8vw,49px);
+  margin:16px 0;
+}
+
+p {
+  font-size:15px;
+  line-height:1.9;
+  max-width:570px;
+}
+
+.script {
+  font-family:'Caveat',cursive;
+  font-size:35px;
+  color:#c16e91;
+}
+
+.flower {
+  font-size:42px;
+  margin:15px;
+}
+
+.card {
+  background:rgba(255,255,255,.78);
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:25px;
+  padding:27px 23px;
+  width:min(100%,580px);
+  box-shadow:0 12px 40px rgba(180,112,143,.12);
+  margin:15px auto;
+}
+
+button {
+  border:0;
+  border-radius:40px;
+  padding:14px 25px;
+  background:#bd6c8f;
+  color:white;
+  font-family:'Quicksand',sans-serif;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow:0 7px 22px #e4b6ca;
+  transition:.3s;
+}
+
+button:hover {
+  transform:translateY(-3px);
+  background:#a44f75;
+}
+
+button:disabled {
+  opacity:.7;
+  cursor:default;
+}
+
+.next { margin-top:23px; }
+
+.back {
+  margin-top:12px;
+  background:transparent;
+  color:#a45e7c;
+  box-shadow:none;
+}
+
+.controls {
+  position:fixed;
+  bottom:13px;
+  left:0;
+  width:100%;
+  z-index:10;
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  pointer-events:none;
+}
+
+.controls button { pointer-events:auto; }
+
+.progress {
+  position:fixed;
+  top:0;
+  left:0;
+  height:4px;
+  background:#d68da9;
+  width:0%;
+  z-index:20;
+  transition:width .5s;
+}
+
+.heart {
+  position:fixed;
+  bottom:-30px;
+  z-index:1;
+  color:#d98ca9;
+  pointer-events:none;
+  animation:float 9s linear forwards;
+}
+
+@keyframes float {
+  0% {transform:translateY(0) rotate(0);opacity:0;}
+  15% {opacity:.7;}
+  100% {transform:translateY(-110vh) rotate(360deg);opacity:0;}
+}
+
+.line {
+  width:50px;
+  height:2px;
+  background:#d99bb5;
+  margin:20px auto;
+}
+
+/* ENVELOPE DESIGN */
+
+.envelope-area {
+  margin:35px auto 15px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:25px;
+}
+
+.envelope-scene {
+  width:230px;
+  height:165px;
+  position:relative;
+  perspective:900px;
+}
+
+.envelope {
+  width:100%;
+  height:130px;
+  position:absolute;
+  bottom:0;
+  background:#d98da9;
+  border-radius:5px 5px 12px 12px;
+  box-shadow:0 15px 35px #dfb2c5;
+}
+
+.envelope::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:#e9abc0;
+  clip-path:polygon(0 0,50% 57%,100% 0);
+  z-index:3;
+}
+
+.envelope::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:#d17e9d;
+  clip-path:polygon(0 100%,50% 45%,100% 100%);
+  z-index:4;
+}
+
+.flap {
+  position:absolute;
+  top:35px;
+  left:0;
+  width:100%;
+  height:130px;
+  background:#f0bfd0;
+  clip-path:polygon(0 0,100% 0,50% 55%);
+  transform-origin:top;
+  transform:rotateX(0deg);
+  transition:transform .8s ease;
+  z-index:5;
+}
+
+.seal {
+  position:absolute;
+  top:92px;
+  left:50%;
+  transform:translateX(-50%);
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:#a94f75;
+  color:white;
+  display:grid;
+  place-items:center;
+  font-size:20px;
+  z-index:6;
+  transition:opacity .4s;
+}
+
+.paper-preview {
+  position:absolute;
+  bottom:10px;
+  left:15px;
+  width:200px;
+  height:115px;
+  background:#fffaf7;
+  border-radius:5px;
+  z-index:2;
+  transition:transform 1s ease;
+}
+
+.envelope-scene.opening .flap {
+  transform:rotateX(180deg);
+  z-index:1;
+}
+
+.envelope-scene.opening .seal {
+  opacity:0;
+}
+
+.envelope-scene.opening .paper-preview {
+  transform:translateY(-95px);
+}
+
+.envelope-scene.opening .envelope {
+  animation:envelopeGlow 1s ease;
+}
+
+@keyframes envelopeGlow {
+  50% {box-shadow:0 0 35px #e9a6c0;}
+}
+
+/* LETTER */
+
+.letter {
+  display:none;
+  text-align:left;
+  animation:letterAppear 1s ease;
+}
+
+.letter.show {
+  display:block;
+}
+
+.letter p {
+  max-width:none;
+  font-size:14px;
+  line-height:2;
+}
+
+@keyframes letterAppear {
+  from {
+    opacity:0;
+    transform:translateY(35px) scale(.97);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+}
+
+.final {
+  background:
+    radial-gradient(circle at center,#fff9fa,transparent 65%),
+    linear-gradient(140deg,#f8dce8,#fff2ec);
+}
+
+@media(max-height:700px) {
+  .page {padding-top:40px;padding-bottom:80px;}
+  h1 {font-size:48px;}
+  h2 {font-size:32px;}
+  .card {padding:18px;margin:8px auto;}
+  p {font-size:13px;line-height:1.7;}
+  .flower {font-size:30px;margin:8px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- PAGE 1 -->
+<section class="page active" id="page1">
+
+  <div class="flower">🌷</div>
+
+  <div class="small">A little something made with love</div>
+
+  <h1>For my<br>Sanjhuu</h1>
+
+  <div class="script">A little world of wishes ♡</div>
+
+  <p style="margin-top:20px">
+    Some people deserve more than just a birthday wish.
+    They deserve something made especially for them.
+  </p>
+
+  <button class="next" onclick="goTo(2)">
+    Open your surprise ♡
+  </button>
+
+</section>
+
+
+<!-- PAGE 2 -->
+<section class="page" id="page2">
+
+  <div class="small">Today is all about you</div>
+
+  <div class="flower">🎀</div>
+
+  <h1>Happy Birthday!</h1>
+
+  <div class="script">My Sanjhuu ♡</div>
+
+  <div class="line"></div>
+
+  <p>
+    Another year of your beautiful existence.
+    Another year of dreams, possibilities and
+    countless little reasons to smile.
+  </p>
+
+  <p style="margin-top:15px">
+    May this new chapter be kinder, brighter
+    and more beautiful than you ever imagined.
+  </p>
+
+  <button class="next" onclick="goTo(3)">Next little surprise →</button>
+
+</section>
+
+
+<!-- PAGE 3 -->
+<section class="page" id="page3">
+
+  <div class="small">A few things I miss</div>
+
+  <h2>Little things, big memories.</h2>
+
+  <div class="card">
+
+    <p>
+      I miss our silly conversations,
+      the random things we'd talk about,
+      the laughter and those moments
+      when we didn't even need a proper topic.
+    </p>
+
+    <div class="line"></div>
+
+    <p>
+      I miss the little details.
+      The ordinary moments that somehow
+      became some of my favourite memories.
+    </p>
+
+    <div class="line"></div>
+
+    <p>
+      Sometimes, the smallest things remind me
+      of you. And honestly, I still miss you.
+    </p>
+
+  </div>
+
+  <button class="next" onclick="goTo(4)">There's more ♡</button>
+
+</section>
+
+
+<!-- PAGE 4: ENVELOPE -->
+<section class="page" id="page4">
+
+  <div class="small">Something you should know</div>
+
+  <h2>A little letter, just for you.</h2>
+
+  <p id="envelopeIntro">
+    A little surprise is waiting inside this envelope.
+  </p>
+
+  <div class="envelope-area" id="envelopeArea">
+
+    <div class="envelope-scene" id="envelopeScene">
+
+      <div class="paper-preview"></div>
+
+      <div class="envelope"></div>
+
+      <div class="flap"></div>
+
+      <div class="seal">♡</div>
+
+    </div>
+
+    <button id="openButton" onclick="revealLetter()">
+      Open your letter 💌
+    </button>
+
+    <div class="script" id="tapText">
+      Made especially for you ♡
+    </div>
+
+  </div>
+
+
+  <!-- THE SEPARATE LETTER -->
+
+  <div class="card letter" id="letter">
+
+    <div class="script">To my Sanjhuu,</div>
+
+    <br>
+
+    You know, if someone ever asked me what makes certain people unforgettable, I don't think I'd have a proper definition. I'd probably just think of you.
+
+    <br><br>
+
+    There's something about the little things that makes a person stay in your thoughts. A laugh that randomly comes back to your mind, a familiar way of talking, a silly expression, or even the simplest moments that nobody else would understand.
+
+    <br><br>
+
+    I think that's what memories are made of. Not always grand occasions or extraordinary days, but tiny moments that quietly become important.
+
+    <br><br>
+
+    Sometimes I remember the way you laugh, the little things you do without even noticing, and how even an ordinary moment could become something worth remembering just because you were a part of it.
+
+    <br><br>
+
+    I don't know whether you realise how many beautiful little details make you, you. I hope you never become so busy growing up that you forget to enjoy the little girl inside you who deserves to laugh freely, dream endlessly and be happy without a reason.
+
+    <br><br>
+
+    And Sanjhuu, if life ever gets a little too complicated, please don't be too hard on yourself. You don't have to have everything figured out. You're allowed to take your time, make mistakes, change your mind and discover new versions of yourself.
+
+    <br><br>
+
+    I hope you always have people around you who listen to you without judging, understand your silence without making you explain everything, and celebrate even your smallest achievements.
+
+    <br><br>
+
+    I wish I could collect all the beautiful things this world has to offer and place them somewhere along your way. Since I can't do that, I'll settle for wishing that you find them one by one.
+
+    <br><br>
+
+    And if there's one thing I want you to remember, it's this: distance doesn't make beautiful memories meaningless. Whatever tomorrow looks like, I won't look back at the moments we shared and call them a mistake.
+
+    <br><br>
+
+    You have been a beautiful chapter in my life, and I'll always be thankful for the pages that had you in them.
+
+    <br><br>
+
+    I don't know what the future has written for us, but I genuinely hope it writes beautiful things for you.
+
+    <br><br>
+
+    Keep that beautiful heart of yours safe. Never stop being curious, never stop dreaming and never think that you are ordinary.
+
+    <br><br>
+
+    <div class="script">
+      A little piece of my heart,<br>
+      Aalam ♡
+    </div>
+
+  </div>
+
+  <button class="next" onclick="goTo(5)">Continue your surprise →</button>
+
+</section>
+
+
+<!-- PAGE 5 -->
+<section class="page" id="page5">
+
+  <div class="small">A little reminder</div>
+
+  <div class="flower">📚</div>
+
+  <h2>Your dreams are waiting.</h2>
+
+  <div class="card">
+
+    <p>
+      All the very best for your pre-boards
+      and upcoming board examinations!
+    </p>
+
+    <br>
+
+    <p>
+      Believe in yourself, trust your hard work
+      and give your absolute best.
+      Don't let the pressure make you forget
+      how capable you are.
+    </p>
+
+    <br>
+
+    <p>
+      Take care of yourself, stay confident
+      and keep working towards everything
+      you've dreamed of.
+    </p>
+
+    <br>
+
+    <div class="script">
+      I hope you make yourself proud! ♡
+    </div>
+
+  </div>
+
+  <button class="next" onclick="goTo(6)">One last thing →</button>
+
+</section>
+
+
+<!-- PAGE 6 -->
+<section class="page" id="page6">
+
+  <div class="small">Before you go...</div>
+
+  <h2>Some wishes never change.</h2>
+
+  <div class="card">
+
+    <p>
+      May your smile never fade.
+      May your heart always find peace.
+      May your hard work become beautiful achievements.
+      May life surprise you with happiness
+      in the most unexpected ways.
+    </p>
+
+    <div class="line"></div>
+
+    <p>
+      I hope you never lose the little sparkle
+      that makes you who you are.
+    </p>
+
+  </div>
+
+  <button class="next" onclick="goTo(7)">One final surprise ♡</button>
+
+</section>
+
+
+<!-- PAGE 7 -->
+<section class="page final" id="page7">
+
+  <div class="flower">🌙</div>
+
+  <div class="small">A wish from Aalam</div>
+
+  <h1 style="font-size:53px">
+    Happy Birthday,<br>Sanjhuu.
+  </h1>
+
+  <div class="line"></div>
+
+  <p>
+    No matter how many birthdays pass,
+    somewhere, Aalam will always be wishing
+    for your happiness.
+  </p>
+
+  <br>
+
+  <div class="script">
+    I'll always love you. ♡
+  </div>
+
+  <div class="flower">♡</div>
+
+  <p style="font-size:13px">
+    Made with love, just for you.<br>
+    — Aalam
+  </p>
+
+  <button onclick="goTo(1)">Experience it again ↻</button>
+
+</section>
+
+
+<!-- NAVIGATION -->
+<div class="controls" id="controls">
+
+  <button class="back" onclick="previousPage()">← Back</button>
+
+  <button onclick="nextPage()">Next →</button>
+
+</div>
+
+
+<script>
+
+let currentPage = 1;
+const totalPages = 7;
+
+function goTo(number) {
+
+  document.getElementById("page" + currentPage)
+    .classList.remove("active");
+
+  currentPage = number;
+
+  const newPage = document.getElementById("page" + currentPage);
+
+  newPage.classList.add("active");
+  newPage.scrollTop = 0;
+
+  document.getElementById("progress").style.width =
+    (currentPage / totalPages * 100) + "%";
+
+  document.getElementById("controls").style.display =
+    currentPage === 1 ? "none" : "flex";
+
+}
+
+function nextPage() {
+  if (currentPage < totalPages) {
+    goTo(currentPage + 1);
+  }
+}
+
+function previousPage() {
+  if (currentPage > 1) {
+    goTo(currentPage - 1);
+  }
+}
+
+
+/* BEAUTIFUL ENVELOPE OPENING */
+
+let letterOpened = false;
+
+function revealLetter() {
+
+  if (letterOpened) return;
+
+  letterOpened = true;
+
+  const scene = document.getElementById("envelopeScene");
+  const button = document.getElementById("openButton");
+  const intro = document.getElementById("envelopeIntro");
+  const area = document.getElementById("envelopeArea");
+  const letter = document.getElementById("letter");
+
+  button.disabled = true;
+  button.innerText = "Opening your letter... ♡";
+
+  scene.classList.add("opening");
+
+  setTimeout(() => {
+
+    area.style.display = "none";
+    intro.style.display = "none";
+
+    letter.classList.add("show");
+
+    letter.scrollIntoView({
+      behavior:"smooth",
+      block:"start"
+    });
+
+  }, 1100);
+
+}
+
+
+/* FLOATING HEARTS */
+
+document.getElementById("controls").style.display = "none";
+
+function createHeart() {
+
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+  heart.innerHTML = Math.random() > .5 ? "♡" : "✧";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 18) + "px";
+  heart.style.animationDuration = (7 + Math.random() * 5) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 12000);
+
+}
+
+setInterval(createHeart, 650);
+
+</script>
+
+</body>
+</html>
